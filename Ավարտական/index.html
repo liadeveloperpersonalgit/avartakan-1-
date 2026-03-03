@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot News | AI Fact Checker</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-decor">
+        <div class="dot d1"></div>
+        <div class="dot d2"></div>
+        <div class="dot d3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-pill">
+            <button class="nav-item active" id="btn-home" onclick="showPage('home')">🏠 Home</button>
+            <button class="nav-item" id="btn-check" onclick="showPage('check')">🔍 Check News</button>
+            <button class="nav-item" id="btn-results" onclick="showPage('results')">📊 Results</button>
+            <button class="nav-item" id="btn-about" onclick="showPage('about')">ℹ️ About</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="home-page">
+            <h1 class="hero-title">Spot<span id="dynamic-text" class="gradient-text">True</span> News</h1>
+            <p class="hero-subtitle">Detect misinformation in seconds with our AI-powered fact-checking tool. Stay
+                informed, stay protected.</p>
+            <div class="cta-group">
+                <button class="btn-primary" onclick="showPage('check')">Start Checking Now ➔</button>
+                <button class="btn-secondary" onclick="showPage('about')">Learn More</button>
+            </div>
+            <div class="analysis-box">
+                <div class="a-line">🔍 <b>Analyzing:</b> "Breakthrough in AI verification..."</div>
+                <div class="a-line">📊 <b>Confidence Score:</b> <span style="color:var(--blue); font-weight:700;">98%
+                        High</span></div>
+                <div class="a-line">🧠 <b>AI Analysis:</b> <span style="color:var(--purple); font-weight:700;">Verified
+                        Facts</span></div>
+                <div class="a-line">✅ <b>Status:</b> <span style="color:var(--green); font-weight:800;">Trusted
+                        News</span></div>
+            </div>
+            <section class="features-grid">
+                <div class="f-card card-purple">
+                    <div class="icon-box purple-grad">🛡️</div>
+                    <h3>AI Detection</h3>
+                    <p>Advanced machine learning algorithms with 94% accuracy</p>
+                    <div class="progress-container">
+                        <div class="p-info">Performance <span style="color:var(--purple)">94%</span></div>
+                        <div class="p-bar">
+                            <div class="fill" style="background:var(--purple); width:94%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-card card-blue">
+                    <div class="icon-box blue-grad">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>Comprehensive fact-checking results in under 3 seconds</p>
+                    <div class="progress-container">
+                        <div class="p-info">Speed <span style="color:var(--blue)">97%</span></div>
+                        <div class="p-bar">
+                            <div class="fill" style="background:var(--blue); width:97%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="f-card card-green">
+                    <div class="icon-box green-grad">👥</div>
+                    <h3>Community</h3>
+                    <p>Backed by 500K+ users and professional fact-checkers</p>
+                    <div class="progress-container">
+                        <div class="p-info">Trust <span style="color:var(--green)">92%</span></div>
+                        <div class="p-bar">
+                            <div class="fill" style="background:var(--green); width:92%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="check-news-page">
+            <h1 class="check-title gradient-text" style="text-align: center; font-size: 3rem; margin-bottom: 20px;">
+                Check Your News</h1>
+            <p class="hero-subtitle" style="text-align: center;">Paste an article text and let our AI analyze it for
+                credibility</p>
+            <div class="check-card">
+                <label style="font-weight:600; margin-bottom:10px; display:block;">Paste Article Text</label>
+                <textarea id="news-input" class="textarea-box"
+                    placeholder="Enter or paste news text here..."></textarea>
+                <div style="margin-top: 10px; margin-bottom: 25px;">
+                    <span id="char-info" style="color:var(--error); font-size:0.95rem; font-weight:500;">0 characters
+                        (minimum 10)</span>
+                </div>
+                <button id="analyze-button" class="analyze-btn" disabled>✨ Analyze Text</button>
+            </div>
+        </div>
+
+        
+               <div id="results-page">
+            <div class="res-container">
+                <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Analysis Complete!</h1>
+                <div class="badge-auth">✔ Likely Authentic</div>
+                <div class="main-score-num">70%</div>
+                <div style="font-weight: 600; color: #86868b; margin-bottom: 30px;">Authenticity Score</div>
+                <div class="res-main-grid">
+                    <div class="card-res card-light-green">
+                        <div style="color: var(--green); font-weight: 700;">Real News ↗</div>
+                        <div class="inner-bar-bg">
+                            <div id="real-bar" class="inner-bar-fill" style="background: var(--green); width: 70%;"></div>
+                        </div>
+                        <div id="real-percent" style="font-size: 2rem; font-weight: 800; color: var(--green);">70%</div>
+                    </div>
+                    <div class="card-res card-light-red">
+                        <div style="color: var(--error); font-weight: 700;">Fake News 📉</div>
+                        <div class="inner-bar-bg">
+                            <div id="fake-bar" class="inner-bar-fill" style="background: var(--error); width: 30%;"></div>
+                        </div>
+                        <div id="fake-percent" style="font-size: 2rem; font-weight: 800; color: var(--error);">30%</div>
+                    </div>
+                </div>
+                <div class="confidence-box">
+                    <div style="color: #4a90e2; font-weight: 700; margin-bottom: 10px;">Confidence Level 💠</div>
+                    <div id="conf-percent" style="font-size: 2.5rem; font-weight: 800; color: #4a90e2;">89%</div>
+                    <div class="inner-bar-bg">
+                        <div id="conf-bar" class="inner-bar-fill" style="background: #4a90e2; width: 89%;"></div>
+                    </div>
+                </div>
+                <div class="detailed-analysis">
+                    <h3 style="margin-top: 0; margin-bottom: 15px;">Detailed Analysis</h3>
+                    <p id="analysis-text" style="color: #4b4b4d; line-height: 1.6; margin: 0;">This content shows strong indicators of
+                        authenticity including credible sources and factual consistency.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-page">
+            <h1 class="hero-title gradient-text">Fighting Misinformation</h1>
+            <p class="hero-subtitle">Innovative technology for a safer information space.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-icon">🎯</span><span class="stat-num">2.5M+</span><span
+                        class="stat-label">Analyzed</span></div>
+                <div class="stat-card"><span class="stat-icon">🏅</span><span class="stat-num">94.2%</span><span
+                        class="stat-label">Accuracy</span></div>
+                <div class="stat-card"><span class="stat-icon">👥</span><span class="stat-num">500K+</span><span
+                        class="stat-label">Users</span></div>
+                <div class="stat-card"><span class="stat-icon">✅</span><span class="stat-num">10K+</span><span
+                        class="stat-label">Sources</span></div>
+            </div>
+
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px;">Our Technology</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: #f1eeff; color: var(--purple);">🧠</div>
+                        <div class="tech-name">Advanced AI Analysis</div>
+                    </div>
+                    <div class="tech-meta">
+                        <span class="eff-label">Effectiveness</span>
+                        <span class="eff-value" style="color: var(--purple);">95%</span>
+                    </div>
+                    <div class="t-bar-bg">
+                        <div class="t-bar-fill"
+                            style="width:95%; background: linear-gradient(90deg, #a291f5, var(--purple));"></div>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: #eef6ff; color: var(--blue);">🛡️</div>
+                        <div class="tech-name">Multi-Layer Verification</div>
+                    </div>
+                    <div class="tech-meta">
+                        <span class="eff-label">Effectiveness</span>
+                        <span class="eff-value" style="color: var(--blue);">88%</span>
+                    </div>
+                    <div class="t-bar-bg">
+                        <div class="t-bar-fill"
+                            style="width:88%; background: linear-gradient(90deg, #74b9ff, var(--blue));"></div>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: #fff7ed; color: var(--orange);">👥</div>
+                        <div class="tech-name">Community Powered</div>
+                    </div>
+                    <div class="tech-meta">
+                        <span class="eff-label">Effectiveness</span>
+                        <span class="eff-value" style="color: var(--orange);">92%</span>
+                    </div>
+                    <div class="t-bar-bg">
+                        <div class="t-bar-fill"
+                            style="width:92%; background: linear-gradient(90deg, #ffcc33, var(--orange));"></div>
+                    </div>
+                </div>
+
+                <div class="tech-card">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="background: #effaf4; color: var(--green);">⚡</div>
+                        <div class="tech-name">Real-time Processing</div>
+                    </div>
+                    <div class="tech-meta">
+                        <span class="eff-label">Effectiveness</span>
+                        <span class="eff-value" style="color: var(--green);">97%</span>
+                    </div>
+                    <div class="t-bar-bg">
+                        <div class="t-bar-fill"
+                            style="width:97%; background: linear-gradient(90deg, #55efc4, var(--green));"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mission-box">
+                <span style="font-size: 2.5rem;">📈</span>
+                <h2 style="font-size: 2rem; margin: 15px 0;">Our Mission</h2>
+                <p style="color: #636366; line-height: 1.8; max-width: 700px; margin: 0 auto;">In an era where
+                    information travels faster than ever, we believe everyone deserves access to reliable, fact-checked
+                    news. Our mission is to empower individuals with the tools they need to make informed decisions and
+                    combat the spread of misinformation.</p>
+                <div style="margin-top: 30px;">
+                    <span class="tag" style="background:#f5f3ff; color:var(--purple);">Transparency</span>
+                    <span class="tag" style="background:#eff6ff; color:var(--blue);">Accuracy</span>
+                    <span class="tag" style="background:#f0fdf4; color:var(--green);">Accessibility</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="loading-overlay">
+        <div class="loading-card">
+            <div class="robot-anim">🤖</div>
+            <h2>AI Scanning...</h2>
+            <div class="progress-bar-wrap">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+            <div style="font-weight: 800; color: var(--purple);"><span id="percent-text">0%</span></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+</html>

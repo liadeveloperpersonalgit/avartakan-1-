@@ -1,0 +1,15 @@
+Real 
+
+1. A scientific study from the university reveals new data about climate change.
+2. Stock markets rose after the government announced new infrastructure investments worth billions.
+3. Unemployment rate fell to 4.2% as companies reported higher hiring in manufacturing and services.
+4. Inflation slowed down this month due to lower energy prices and stable food supply.
+5. Official report shows economic growth in the country.
+
+Fake
+
+1. Breaking: Government secretly plans to introduce a “digital tax” that will charge citizens for online activity.
+2. Urgent: Banks will start charging 10% fee on all transactions starting next month, says anonymous insider.
+3. Shocking: Inflation will reach 100% within 2 weeks due to secret currency manipulation.
+4. Conspiracy: A new law will ban cash and force everyone to use a government-controlled wallet.
+5. Miracle: A new app guarantees doubling your money in 24 hours using “AI trading”.
